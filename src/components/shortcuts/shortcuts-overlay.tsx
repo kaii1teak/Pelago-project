@@ -37,7 +37,7 @@ export function ShortcutsOverlay() {
           }}
           className={cn(
             "fixed top-[6vh] left-1/2 z-50 flex max-h-[88dvh] w-[min(46rem,calc(100vw-2rem))] -translate-x-1/2 flex-col",
-            "border border-strong surface-glass shadow-dropdown focus:outline-none",
+            "overflow-hidden rounded-control border border-strong surface-glass shadow-overlay focus:outline-none",
             "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in",
           )}
         >
@@ -105,7 +105,7 @@ function EnableSwitch() {
           aria-hidden="true"
           className={cn(
             "absolute top-0.5 left-0.5 size-4.5 rounded-full transition-transform duration-base ease-spring",
-            enabled ? "translate-x-5 bg-btn-primary-text" : "bg-muted translate-x-0",
+            enabled ? "translate-x-5 bg-btn-primary-text" : "translate-x-0 bg-muted",
           )}
         />
         <span className="sr-only">{enabled ? "On" : "Off"}</span>
@@ -125,9 +125,12 @@ function Group({ group }: { group: HotkeyGroup }) {
       {GROUP_NOTE[group] && (
         <p className="mt-1 text-body-sm text-secondary">{GROUP_NOTE[group]}</p>
       )}
-      <ul className="divide-primary mt-3 divide-y border-y border-primary">
+      <ul className="mt-3 border-y border-primary">
         {list.map((hotkey) => (
-          <li key={hotkey.id} className="flex items-center justify-between gap-4 py-2.5">
+          <li
+            key={hotkey.id}
+            className="flex items-center justify-between gap-4 border-b border-primary py-2.5 last:border-b-0"
+          >
             <span className="text-body-md text-primary">{hotkey.description}</span>
             <ShortcutKeys id={hotkey.id} className="shrink-0" />
           </li>

@@ -11,7 +11,7 @@ export default function Loading() {
         title="Top 100 by market cap"
         description="Live prices, changes and trends. Sort any column, search by name or symbol, or filter by category."
       />
-      <div className="border-t border-primary">
+      <div className="overflow-hidden surface-flat">
         <MarketsSkeleton />
       </div>
     </div>

@@ -1,10 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Mono micro-label with the "///" prefix used above sections, footer columns
- * and error pages: <SectionLabel>Markets</SectionLabel> renders "/// MARKETS".
- * (Written as a component, not raw JSX text, because "//" in JSX children
- * looks like a comment to the linter.)
+ * Eyebrow: the uppercase mono stamp above sections, footer columns and error pages.
  */
 export function SectionLabel({
   as: Tag = "p",
@@ -16,9 +13,6 @@ export function SectionLabel({
   children: React.ReactNode;
 }) {
   return (
-    <Tag className={cn("label-mono text-muted", className)}>
-      {"/// "}
-      {children}
-    </Tag>
+    <Tag className={cn("label-mono font-medium text-primary", className)}>{children}</Tag>
   );
 }

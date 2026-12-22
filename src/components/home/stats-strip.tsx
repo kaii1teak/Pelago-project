@@ -62,7 +62,7 @@ export function StatsStrip() {
   // Both sources down and nothing cached: say so once, with a retry.
   if (global.isError && markets.isError && !global.data && !markets.data) {
     return (
-      <div className="border-t border-primary">
+      <div className="surface-card">
         <ErrorState
           title="Couldn't load market stats"
           error={global.error}
@@ -117,15 +117,13 @@ export function StatsStrip() {
   const refreshFailing = global.isError || markets.isError;
 
   return (
-    // line-fade-top (globals.css) draws the hairlines above the numbers and above the
-    // live badge so that they fade out at both ends. Tune --line-fade-size there.
-    <section aria-label="Market overview" className="line-fade-top">
+    <section aria-label="Market overview" className="surface-card">
       <dl className="grid grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
           <StatCell key={stat.label} {...stat} />
         ))}
       </dl>
-      <div className="line-fade-top px-4 py-3">
+      <div className="border-t border-primary px-4 py-3">
         <LiveBadge status={refreshFailing ? "offline" : "live"} stream={stream} />
       </div>
     </section>

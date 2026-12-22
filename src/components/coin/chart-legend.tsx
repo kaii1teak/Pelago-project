@@ -32,7 +32,7 @@ export function ChartLegend({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-3 left-3 z-10 flex flex-col gap-1 border border-primary bg-primary px-3 py-2 num text-mono-sm"
+      className="pointer-events-none absolute top-3 left-3 z-10 flex flex-col gap-1 surface-card px-3 py-2 num text-mono-sm"
     >
       <span className="text-muted">{formatChartTime(range, info.time, viewer)}</span>
       {mode === "line" ? (

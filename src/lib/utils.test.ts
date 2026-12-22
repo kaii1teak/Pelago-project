@@ -12,7 +12,7 @@ describe("cn: design-system classes", () => {
 
   it("a later size replaces an earlier size", () => {
     expect(cn("text-body-md", "text-body-lg")).toBe("text-body-lg");
-    expect(cn("text-heading-xl text-primary", "text-heading-md")).toBe(
+    expect(cn("text-heading-lg text-primary", "text-heading-md")).toBe(
       "text-primary text-heading-md",
     );
   });

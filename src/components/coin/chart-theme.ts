@@ -41,7 +41,7 @@ export function readChartTheme(host: HTMLElement): ChartTheme {
   font.remove();
 
   return {
-    background: resolveColor(host, "--bg-primary"),
+    background: resolveColor(host, "--bg-card"),
     text: resolveColor(host, "--text-primary"),
     muted: resolveColor(host, "--text-muted"),
     grid: resolveColor(host, "--border-primary"),

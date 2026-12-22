@@ -18,7 +18,7 @@ export function ThemeToggle() {
         aria-pressed={theme === "dark"}
         aria-keyshortcuts="T"
         onClick={toggleTheme}
-        className="[&_svg]:size-6"
+        className="rounded-full [&_svg]:size-5"
       >
         {/* Both icons are always in the DOM and CSS picks one from <html class="dark">,
             so the right icon shows from first paint with no hydration flicker. */}

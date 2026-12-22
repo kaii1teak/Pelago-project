@@ -9,7 +9,7 @@ import { MobileNav } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 import { Wordmark } from "./wordmark";
 
-/** Flat sticky bar: page background, hairline underneath, nothing that blurs or glows. */
+/** Sticky bar: the page color, frosted. No bottom line: spacing alone sets it apart. */
 export function Header() {
   const pathname = usePathname();
 
@@ -18,7 +18,7 @@ export function Header() {
       // Named so a route change leaves it alone (see "View transitions" in globals.css).
       data-vt-header
       style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-40 h-16 border-b border-primary bg-primary"
+      className="sticky top-0 z-40 h-16 surface-glass"
     >
       <div className="page-container flex h-full items-center justify-between gap-6">
         <div className="flex items-center gap-8">
@@ -43,8 +43,8 @@ export function Header() {
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex h-10 items-center rounded-control text-body-lg transition-colors duration-fast ease-standard",
-                        active ? "text-primary" : "text-muted hover:text-primary",
+                        "inline-flex h-10 items-center rounded-control text-body-md transition-colors duration-fast ease-standard",
+                        active ? "text-primary" : "text-secondary hover:text-primary",
                       )}
                     >
                       {link.label}

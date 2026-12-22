@@ -19,7 +19,7 @@ export function MobileNav() {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden [&_svg]:size-6"
+          className="rounded-full md:hidden [&_svg]:size-5"
           aria-label="Open menu"
         >
           <Menu aria-hidden="true" />

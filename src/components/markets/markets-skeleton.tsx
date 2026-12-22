@@ -12,7 +12,7 @@ export function MarketsSkeleton({
 }) {
   return (
     <div role="status" aria-busy="true" aria-label={label}>
-      <div className="h-[2.875rem] border-b border-strong" />
+      <div className="h-[2.875rem] border-b border-primary" />
       {Array.from({ length: rows }, (_, i) => (
         <div
           key={i}

@@ -37,7 +37,7 @@ export function CoinLogo({
         aria-hidden="true"
         style={{ width: size, height: size }}
         className={cn(
-          "inline-flex shrink-0 items-center justify-center rounded-full border border-primary bg-secondary font-semibold text-secondary",
+          "inline-flex shrink-0 items-center justify-center rounded-full border border-primary bg-secondary text-secondary",
           size >= 32 ? "text-body-md" : "text-body-sm",
           className,
         )}

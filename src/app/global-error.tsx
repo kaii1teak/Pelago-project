@@ -18,14 +18,14 @@ export default function GlobalError({
       <body className="flex min-h-dvh items-center justify-center bg-primary p-6 text-primary">
         <div role="alert" className="max-w-md space-y-6 text-center">
           <SectionLabel>Error</SectionLabel>
-          <h1 className="text-heading-xl">Pelago hit a snag</h1>
+          <h1 className="text-heading-lg">Pelago hit a snag</h1>
           <p className="text-body-lg text-secondary">
             Something went wrong loading the app. Reloading usually fixes it.
           </p>
           <button
             type="button"
             onClick={() => retry()}
-            className="h-9 rounded-control bg-btn-primary px-3 text-body-md font-semibold text-btn-primary-text transition-colors duration-fast ease-standard hover:bg-btn-primary-hover"
+            className="h-9 rounded-control bg-btn-primary px-3 text-body-md text-btn-primary-text transition-colors duration-fast ease-standard hover:bg-btn-primary-hover"
           >
             Try again
           </button>

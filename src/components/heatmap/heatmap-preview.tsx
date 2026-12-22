@@ -32,6 +32,7 @@ export function HeatmapPreview() {
     <section aria-labelledby="heatmap-heading" className="space-y-12">
       <SectionHeading
         id="heatmap-heading"
+        size="display"
         label="Heatmap"
         title="The whole market in one picture"
         description="Every cell is an asset. The bigger the cell, the bigger the asset; the greener or redder, the more it moved in the last 24 hours."

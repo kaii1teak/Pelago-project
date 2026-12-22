@@ -41,6 +41,7 @@ const SERIES = [
 
 const SURFACES = [
   ["bg-primary", "bg-primary"],
+  ["bg-card", "bg-card"],
   ["bg-subtle", "bg-subtle"],
   ["bg-secondary", "bg-secondary"],
   ["bg-tertiary", "bg-tertiary"],
@@ -64,19 +65,15 @@ const TEXT = [
 const HEADINGS = [
   ["heading-3xl", "text-heading-3xl"],
   ["heading-2xl", "text-heading-2xl"],
-  ["heading-xl", "text-heading-xl"],
   ["heading-lg", "text-heading-lg"],
   ["heading-md", "text-heading-md"],
   ["heading-sm", "text-heading-sm"],
-  ["heading-xs", "text-heading-xs"],
 ] as const;
 
 const BODY = [
-  ["body-xl", "text-body-xl"],
   ["body-lg", "text-body-lg"],
   ["body-md", "text-body-md"],
   ["body-sm", "text-body-sm"],
-  ["body-xs", "text-body-xs"],
 ] as const;
 
 const UP = [3, 4, 3.6, 5, 4.8, 6.2, 5.9, 7.4];
@@ -126,7 +123,7 @@ export default function StyleguidePage() {
         <h1 className="max-w-175 text-heading-2xl text-primary">
           Pelago, piece by piece.
         </h1>
-        <p className="max-w-xl text-body-xl text-secondary">
+        <p className="max-w-xl text-body-lg text-secondary">
           Every token, primitive and state used across the app. Toggle the theme in the
           header to check both.
         </p>
@@ -140,7 +137,7 @@ export default function StyleguidePage() {
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-3">
             <p className="label-mono text-muted">Surfaces</p>
-            <div className="grid grid-cols-5 gap-3">
+            <div className="grid grid-cols-3 gap-3">
               {SURFACES.map(([name, cls]) => (
                 <Swatch key={name} name={name.replace("bg-", "")} className={cls} />
               ))}
@@ -182,7 +179,7 @@ export default function StyleguidePage() {
       <Section
         index={2}
         title="Typography"
-        description="Inter for headings, Krub for text, Roboto Mono for prices, tickers, numbers and index labels. Headings are weight 400 with strongly negative tracking."
+        description="Geist Sans for headings and text, Geist Mono for prices, tickers, numbers and labels. Headings are weight 400, the two display sizes 450, with strongly negative tracking."
       >
         <div className="space-y-6">
           {HEADINGS.map(([name, cls]) => (
@@ -218,7 +215,7 @@ export default function StyleguidePage() {
       <Section
         index={3}
         title="Buttons"
-        description="2px radius, no shadow, color-only states (0.15s)."
+        description="6px radius, pills for the large size, outline is slightly raised, color-only states."
       >
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
@@ -339,13 +336,13 @@ export default function StyleguidePage() {
       <Section
         index={8}
         title="Rows"
-        description="Lists are hairline-separated rows with a mono index, not cards. Hover is a subtle overlay."
+        description="Lists are hairline-separated rows with a mono index, inside one card. Hover is a subtle overlay."
       >
-        <ul className="border-t border-primary">
+        <ul className="surface-card overflow-hidden">
           {["Bitcoin", "Ethereum", "Solana"].map((name, i) => (
             <li
               key={name}
-              className="flex h-20 items-center gap-6 border-b border-primary px-2 transition-colors duration-fast ease-standard hover:bg-overlay-hover active:bg-overlay-pressed"
+              className="flex h-20 items-center gap-6 border-b border-primary px-4 transition-colors last:border-b-0 duration-fast ease-standard hover:bg-overlay-hover active:bg-overlay-pressed"
             >
               <RowIndex n={i + 1} />
               <span className="text-body-lg text-primary">{name}</span>

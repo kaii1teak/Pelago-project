@@ -111,16 +111,16 @@ export function CompareStats({
   // `relative` matters: without it the absolutely positioned screen-reader text inside
   // the cells escapes this scroller and widens the whole page on phones.
   return (
-    <div className="relative overflow-x-auto border-t border-primary">
+    <div className="relative overflow-x-auto surface-flat">
       <table className="w-full min-w-[34rem] border-collapse">
         <caption className="sr-only">
           Key figures for the compared assets, one column per asset.
         </caption>
-        <thead className="border-b border-strong">
+        <thead className="border-b border-primary">
           <tr>
             <th
               scope="col"
-              className="sticky left-0 z-10 w-28 bg-primary py-4 pl-2 text-left md:w-48"
+              className="sticky left-0 z-10 w-28 bg-card py-4 pl-4 text-left md:w-48"
             >
               <span className="sr-only">Figure</span>
             </th>
@@ -140,10 +140,10 @@ export function CompareStats({
         </thead>
         <tbody>
           {ROWS.map((row) => (
-            <tr key={row.id} className="h-14 border-b border-primary">
+            <tr key={row.id} className="h-14 border-b border-primary last:border-b-0">
               <th
                 scope="row"
-                className="sticky left-0 z-10 bg-primary py-2 pl-2 text-left label-mono font-normal text-muted"
+                className="sticky left-0 z-10 bg-card py-2 pl-4 text-left label-mono font-normal text-muted"
               >
                 {row.label(range)}
               </th>

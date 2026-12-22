@@ -16,7 +16,7 @@ function Row({
 }) {
   return (
     <div
-      className={`flex min-h-14 items-center justify-between gap-6 border-b border-primary px-2 py-3 ${className ?? ""}`}
+      className={`flex min-h-14 items-center justify-between gap-6 border-b border-primary px-2 py-3 last:border-b-0 ${className ?? ""}`}
     >
       <dt className="label-mono text-muted">{label}</dt>
       <dd className="text-right num text-mono-md text-primary">{children}</dd>
@@ -48,12 +48,12 @@ export function KeyStats({ coin }: { coin: CoinDetail }) {
     <section aria-labelledby="stats-heading" className="space-y-8">
       <div className="space-y-4">
         <SectionLabel>Key stats</SectionLabel>
-        <h2 id="stats-heading" className="text-heading-md text-primary">
+        <h2 id="stats-heading" className="text-heading-lg text-primary">
           {coin.name} by the numbers
         </h2>
       </div>
 
-      <dl className="grid border-t border-primary md:grid-cols-2 md:gap-x-16">
+      <dl className="grid surface-card px-2 md:grid-cols-2 md:gap-x-8">
         <Row label="Market cap">
           <Price value={m.marketCap} compact />
         </Row>
@@ -101,7 +101,7 @@ export function KeyStats({ coin }: { coin: CoinDetail }) {
           </span>
         </Row>
 
-        <div className="border-b border-primary px-2 py-4 md:col-span-2">
+        <div className="border-b border-primary px-2 py-4 last:border-b-0 md:col-span-2">
           <dt className="mb-3 label-mono text-muted">Price change</dt>
           <dd className="flex flex-wrap gap-x-8 gap-y-3">
             {performance.map(([label, value]) => (

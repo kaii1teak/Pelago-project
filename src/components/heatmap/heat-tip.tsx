@@ -60,7 +60,7 @@ export function HeatTip({
       aria-hidden="true"
       data-heat-tip=""
       className={cn(
-        "absolute z-10 w-64 space-y-3 rounded-control border border-strong bg-primary p-3 text-body-sm shadow-dropdown",
+        "absolute z-10 w-64 space-y-3 rounded-control border border-strong bg-card p-3 text-body-sm shadow-overlay",
         interactive ? "pointer-events-auto" : "pointer-events-none",
       )}
     >
@@ -114,7 +114,7 @@ export function HeatTip({
         <CoinLink
           coin={coin}
           tabIndex={-1}
-          className="inline-flex h-9 w-full items-center justify-center rounded-control bg-btn-primary text-body-md font-medium text-btn-primary-text transition-colors duration-fast ease-standard hover:bg-btn-primary-hover"
+          className="inline-flex h-9 w-full items-center justify-center rounded-control bg-btn-primary text-body-md text-btn-primary-text transition-colors duration-fast ease-standard hover:bg-btn-primary-hover"
         >
           Open {coin.name}
         </CoinLink>

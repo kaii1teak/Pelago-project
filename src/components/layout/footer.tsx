@@ -1,6 +1,4 @@
 import Link from "next/link";
-import {LineFan} from "@/components/decor/line-fan";
-import {FOOTER_FAN} from "@/lib/line-fan";
 import {NAV_LINKS, SITE} from "@/lib/site";
 import {ShortcutsButton} from "@/components/shortcuts/shortcuts-button";
 import {Wordmark} from "./wordmark";
@@ -8,17 +6,7 @@ import {SectionLabel} from "@/components/ui/section-label";
 
 export function Footer() {
     return (
-        <footer className="mt-12 md:mt-0">
-            {/* The hero's line motif, cut at the horizon: the footer's top edge. The mask only
-          fades opacity, so the line ends dissolve instead of stopping dead. */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none h-40 overflow-hidden [mask-image:radial-gradient(ellipse_75%_90%_at_50%_100%,black_35%,transparent_100%)] md:h-56"
-            >
-                {/*<LineFan fan={FOOTER_FAN} className="size-full"/>*/}
-                <LineFan fan={FOOTER_FAN} className="size-full scale-y-[-1]"/>
-            </div>
-
+        <footer className="mt-section">
             <div className="border-t border-primary">
                 <div className="page-container grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
                     <div className="max-w-sm space-y-4">

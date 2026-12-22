@@ -136,7 +136,7 @@ describe("CompareStats", () => {
   it("keeps the figure names in view while the table scrolls sideways", () => {
     render(<CompareStats assets={[btc, eth]} range="7d" />);
     for (const header of screen.getAllByRole("rowheader")) {
-      expect(header).toHaveClass("sticky", "left-0", "bg-primary");
+      expect(header).toHaveClass("sticky", "left-0", "bg-card");
     }
   });
 });

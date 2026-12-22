@@ -82,7 +82,7 @@ export function CommandPalette() {
             "fixed top-[8vh] left-1/2 z-50 flex w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 flex-col",
             "h-[min(30rem,72dvh)] sm:top-1/2 sm:h-[min(34rem,calc(100dvh-4rem))] sm:-translate-y-1/2",
             // surface-glass (globals.css): see-through + blurred. Tune --glass-opacity / --glass-blur there.
-            "border border-strong surface-glass shadow-dropdown focus:outline-none",
+            "overflow-hidden rounded-control border border-strong surface-glass shadow-overlay focus:outline-none",
             "data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in",
           )}
         >

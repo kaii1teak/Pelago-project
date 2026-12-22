@@ -25,19 +25,22 @@ export function CoinLinks({ coin }: { coin: CoinDetail }) {
     <section aria-labelledby="links-heading" className="space-y-8">
       <div className="space-y-4">
         <SectionLabel>Links</SectionLabel>
-        <h2 id="links-heading" className="text-heading-md text-primary">
+        <h2 id="links-heading" className="text-heading-lg text-primary">
           Around the web
         </h2>
       </div>
 
-      <ul className="border-t border-primary">
+      <ul className="overflow-hidden surface-card">
         {links.map(({ label, href }) => (
-          <li key={`${label}-${href}`} className="border-b border-primary">
+          <li
+            key={`${label}-${href}`}
+            className="border-b border-primary last:border-b-0"
+          >
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-14 items-center justify-between gap-6 px-2 py-3 transition-colors duration-fast ease-standard hover:bg-overlay-hover active:bg-overlay-pressed"
+              className="flex min-h-14 items-center justify-between gap-6 px-4 py-3 transition-colors duration-fast ease-standard hover:bg-overlay-hover focus-visible:-outline-offset-2 active:bg-overlay-pressed"
             >
               <span className="shrink-0 label-mono text-muted">{label}</span>
               <span className="flex min-w-0 items-center gap-2 num text-mono-md text-primary">

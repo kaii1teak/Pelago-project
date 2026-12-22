@@ -6,7 +6,7 @@ export type InputProps = React.ComponentProps<"input"> & {
 };
 
 /**
- * 1px control border (the form-field edge must reach 3:1), 2px radius, info-color
+ * 1px control border (the form-field edge must reach 3:1), 6px radius, info-color
  * border on focus plus the global focus ring. Always give it an accessible name:
  * a visible <label>, or aria-label.
  */
@@ -23,7 +23,7 @@ export function Input({ className, icon, ...props }: InputProps) {
       )}
       <input
         className={cn(
-          "h-10 w-full rounded-control border border-control bg-primary text-body-md text-primary",
+          "h-10 w-full rounded-control border border-control bg-card text-body-md text-primary",
           "placeholder:text-muted",
           "transition-colors duration-fast ease-standard",
           "hover:bg-overlay-subtle focus-visible:border-info",

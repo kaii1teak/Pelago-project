@@ -257,7 +257,7 @@ export function Treemap({
             width={box.w}
             height={box.h}
             viewBox={`0 0 ${box.w} ${box.h}`}
-            className="absolute inset-0 block"
+            className="absolute inset-0 block rounded-control"
             onKeyDown={onKeyDown}
             onPointerDown={(event) => {
               pointer.current = event.pointerType;

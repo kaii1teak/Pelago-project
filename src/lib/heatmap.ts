@@ -170,13 +170,13 @@ type Datum = { coin?: HeatCoin; children?: Datum[] };
 
 /* ---- labels --------------------------------------------------------------- */
 
-/** Roboto Mono: every glyph is 0.6 em wide, which is what lets labels be fitted without measuring. */
+/** Geist Mono: every glyph is 0.6 em wide, which is what lets labels be fitted without measuring. */
 const GLYPH = 0.6;
 const LINE = 1.25;
 /** Space kept between a label and the edge of its cell. */
 export const LABEL_PAD = 6;
 const SECONDARY = 0.9;
-/** Roboto Mono's capital letters and digits stand 0.71 em tall. */
+/** Geist Mono's capital letters and digits stand 0.71 em tall. */
 const CAP_HEIGHT = 0.71;
 
 export type LabelLine = "ticker" | "change" | "price";

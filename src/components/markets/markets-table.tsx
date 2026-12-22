@@ -35,9 +35,9 @@ export function MarketsTable({
     >
       <table className="w-full min-w-[20rem] border-collapse">
         <caption className="sr-only">{caption}</caption>
-        <thead className="border-b border-strong">
+        <thead className="border-b border-primary">
           <tr>
-            <th scope="col" className="w-12 py-3 pl-2">
+            <th scope="col" className="w-10 py-3 sm:w-12 sm:pl-2">
               <span className="sr-only">Watch</span>
             </th>
             <SortHeader
@@ -47,15 +47,31 @@ export function MarketsTable({
               className="hidden w-12 sm:table-cell"
               {...header}
             />
-            <SortHeader label="Name" sortKey="name" align="left" {...header} />
-            <SortHeader label="Price" sortKey="price" {...header} />
+            <SortHeader
+              label="Name"
+              sortKey="name"
+              align="left"
+              className="max-sm:px-1.5"
+              {...header}
+            />
+            <SortHeader
+              label="Price"
+              sortKey="price"
+              className="max-sm:px-1.5"
+              {...header}
+            />
             <SortHeader
               label="1h"
               sortKey="change1h"
               className="hidden lg:table-cell"
               {...header}
             />
-            <SortHeader label="24h" sortKey="change24h" {...header} />
+            <SortHeader
+              label="24h"
+              sortKey="change24h"
+              className="max-sm:pr-2 max-sm:pl-1.5"
+              {...header}
+            />
             <SortHeader
               label="7d"
               sortKey="change7d"
@@ -84,7 +100,7 @@ export function MarketsTable({
         </thead>
         <tbody>
           {/* Rows that leave (a removed star, a narrower search) fade out. Whether a row
-              animates IN is the row's own call (CoinRow): not on the first page of a visit. */}
+              animates IN is the row's own call (CoinRow): not when it hydrates server HTML. */}
           <AnimatePresence>
             {rows.map((coin, index) => (
               <CoinRow key={coin.id} coin={coin} index={index} />

@@ -30,7 +30,7 @@ export function getPageWindow(page: number, pageCount: number, siblings = 1): Pa
 }
 
 const buttonClass =
-  "inline-flex size-9 items-center justify-center rounded-control text-mono-md font-medium transition-colors duration-fast ease-standard disabled:pointer-events-none disabled:text-disabled";
+  "inline-flex size-9 items-center justify-center rounded-control text-mono-md transition-colors duration-fast ease-standard disabled:pointer-events-none disabled:text-disabled";
 
 export function Pagination({
   page,

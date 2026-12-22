@@ -53,7 +53,7 @@ export function AssetChips({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: DURATION.base, ease: EASE_STANDARD }}
-            className="flex h-[3.625rem] items-center gap-3 border border-primary pr-1 pl-3"
+            className="flex h-[3.625rem] items-center gap-3 surface-card pr-1 pl-3"
           >
             <ColorPicker
               assetName={asset.name}

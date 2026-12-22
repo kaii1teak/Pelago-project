@@ -19,7 +19,7 @@ export function MissingAssets({
   return (
     <section aria-labelledby="missing-heading" className="space-y-4">
       <div className="space-y-1">
-        <h2 id="missing-heading" className="text-heading-xs text-primary">
+        <h2 id="missing-heading" className="text-heading-sm text-primary">
           {ids.length === 1
             ? "1 saved asset couldn't be found"
             : `${ids.length} saved assets couldn't be found`}
@@ -30,11 +30,11 @@ export function MissingAssets({
           {ids.length === 1 ? "it" : "them"} from your list.
         </p>
       </div>
-      <ul className="border-t border-primary">
+      <ul className="surface-card">
         {ids.map((id) => (
           <li
             key={id}
-            className="flex min-h-14 items-center justify-between gap-4 border-b border-primary px-2"
+            className="flex min-h-14 items-center justify-between gap-4 border-b border-primary px-4 last:border-b-0"
           >
             <span className="num text-mono-md text-secondary">{id}</span>
             <Button

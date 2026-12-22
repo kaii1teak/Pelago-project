@@ -19,7 +19,7 @@ export function CompareSkeleton() {
           <Skeleton className="h-14 w-56" />
         </div>
       </div>
-      <Skeleton className="h-chart w-full rounded-none" />
+      <Skeleton className="h-chart w-full" />
     </div>
   );
 }

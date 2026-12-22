@@ -56,8 +56,8 @@ export default async function HomePage() {
                     <HeatmapPreview/>
                 </Reveal>
             </div>
-            {/* No gap around the features on desktop: its vertical rule runs the full height
-          of the pinned panel and should meet the sections above and below. */}
+            {/* No gap around the features on desktop: the pinned panel is a full screen tall and
+          centers its content, so it brings its own space. */}
             <div className="mt-section lg:mt-0">
                 <FeaturesSection/>
             </div>

@@ -7,7 +7,7 @@ const ICONS = { up: ArrowUpRight, down: ArrowDownRight, flat: Minus } as const;
 const LABELS = { up: "up", down: "down", flat: "unchanged" } as const;
 
 /**
- * Signed percentage change: success/critical text on a 12% tint of the same
+ * Signed percentage change: success/critical text on a faint tint of the same
  * color. Direction is carried by the sign, an arrow and a screen-reader word,
  * never by color alone. This is the only place green and red appear in the
  * data UI.

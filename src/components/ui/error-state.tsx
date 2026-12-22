@@ -46,7 +46,7 @@ export function ErrorState({
         <TriangleAlert className="size-4" aria-hidden="true" />
       </div>
       <div className="max-w-sm space-y-1">
-        <Heading className="text-heading-xs text-primary">{title}</Heading>
+        <Heading className="text-heading-sm text-primary">{title}</Heading>
         <p className="text-body-md text-secondary">{describe(error)}</p>
       </div>
       {onRetry && (

@@ -53,7 +53,7 @@ export function PriceHeader({ coin }: { coin: CoinDetail }) {
           </SharedCoinTarget>
           <SharedCoinTarget part="name">
             <div className="space-y-2">
-              <h1 className="text-heading-xl text-primary">{coin.name}</h1>
+              <h1 className="text-heading-lg text-primary">{coin.name}</h1>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="num text-mono-md text-muted">{coin.symbol}</span>
                 {coin.rank != null && <Badge variant="outline">Rank #{coin.rank}</Badge>}
@@ -63,7 +63,11 @@ export function PriceHeader({ coin }: { coin: CoinDetail }) {
         </div>
         <div className="flex items-center gap-2">
           <CompareLink id={coin.id} name={coin.name} />
-          <WatchButton id={coin.id} name={coin.name} className="border border-outline" />
+          <WatchButton
+            id={coin.id}
+            name={coin.name}
+            className="border border-outline bg-card shadow-raised"
+          />
         </div>
       </div>
 

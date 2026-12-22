@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Krub, Roboto_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { CommandPaletteLoader } from "@/components/command/command-palette-loader";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -12,28 +12,21 @@ import { LiveProvider } from "@/providers/live-provider";
 import { MotionProvider } from "@/providers/motion-provider";
 import { QueryProvider } from "@/providers/query-provider";
 import { StoreHydrator } from "@/providers/store-hydrator";
-import { Analytics} from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-// Inter for headings, Krub for text, Roboto Mono for figures and labels. Which one
-// each class uses is decided in globals.css (--font-heading, --font-sans, --font-mono).
-const inter = Inter({
-  variable: "--font-inter",
+// Geist Sans for reading, Geist Mono for figures and labels. Which one each class uses is
+// decided in globals.css (--font-sans, --font-mono). Both are variable fonts: every weight
+// (the display headings use 450) from one file.
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "swap", // a variable font: every weight from one file
-});
-
-const krub = Krub({
-  variable: "--font-krub",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"], // the three the UI uses (normal, medium, semibold)
   display: "swap",
 });
 
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "600"],
   display: "swap",
 });
 
@@ -68,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // instantly on route changes (Next 16 stopped doing that on its own).
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${krub.variable} ${robotoMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
@@ -79,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-btn-primary focus:px-3 focus:py-2 focus:text-body-md focus:font-semibold focus:text-btn-primary-text"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-btn-primary focus:px-3 focus:py-2 focus:text-body-md focus:text-btn-primary-text"
         >
           Skip to content
         </a>
@@ -99,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </TooltipProvider>
           </QueryProvider>
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

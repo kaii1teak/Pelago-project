@@ -9,7 +9,7 @@ export const DEFAULT_THEME: Theme = "light";
  * lives outside the token file (the other is the favicon).
  */
 export const THEME_COLOR: Record<Theme, string> = {
-  light: "#fcfcfc",
+  light: "#fafafa",
   dark: "#0a0a0a",
 };
 

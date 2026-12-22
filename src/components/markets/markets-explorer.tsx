@@ -195,7 +195,7 @@ export function MarketsExplorer() {
 
       {/* scroll-mt clears the sticky header and the strip of prices when paging scrolls here */}
       <div ref={tableTop} className="scroll-mt-32 space-y-4">
-        <div className="border-t border-primary">{body}</div>
+        <div className="overflow-hidden surface-flat">{body}</div>
 
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p role="status" className="num text-mono-md text-muted">

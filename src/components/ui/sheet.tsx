@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Side panel built on Radix Dialog: focus is trapped, Escape closes, focus
  * returns to the trigger, and the rest of the page is inert for screen readers.
- * Flat: a flat scrim (no blur), a hairline edge, no shadow.
+ * Flat: a flat scrim (no blur), a hairline edge and the overlay shadow.
  */
 
 export const Sheet = DialogPrimitive.Root;
@@ -31,7 +31,7 @@ export function SheetContent({
       <DialogPrimitive.Content
         className={cn(
           "fixed inset-y-0 right-0 z-50 flex w-[min(24rem,88vw)] flex-col",
-          "border-l border-primary bg-primary p-6",
+          "border-l border-primary bg-primary p-6 shadow-overlay",
           "data-[state=closed]:animate-sheet-out data-[state=open]:animate-sheet-in",
           className,
         )}

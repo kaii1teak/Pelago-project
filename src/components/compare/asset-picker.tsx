@@ -147,7 +147,7 @@ export function AssetPicker({
           // Tab from the input would land here, the list would close and focus be dropped.
           <MotionPopover
             tabIndex={-1}
-            className="absolute top-full right-0 left-0 z-20 mt-1 max-h-80 overflow-auto border border-strong bg-primary shadow-dropdown"
+            className="absolute top-full right-0 left-0 z-20 mt-1 max-h-80 overflow-auto rounded-control border border-strong bg-card shadow-overlay"
             onMouseDown={(event) => event.preventDefault()}
           >
             {status === "error" && (

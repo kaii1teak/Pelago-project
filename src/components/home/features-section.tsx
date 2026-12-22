@@ -3,6 +3,7 @@
 import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { FeatureStage } from "@/components/home/feature-stage";
 import { buttonVariants } from "@/components/ui/button";
 import { RowIndex } from "@/components/ui/row-index";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -81,38 +82,30 @@ export function FeaturesSection() {
       style={{ "--steps": FEATURES.length - 1 } as React.CSSProperties}
       className="lg:feature-track"
     >
-      {/* The panel centers one row; the row is exactly as tall as the list, so the left box
-          (same top and bottom rules as the list's first and last) is the same height as it. */}
-      <div className="page-container lg:sticky lg:top-stuck lg:flex lg:h-panel lg:items-center">
-        <div className="lg:grid lg:w-full lg:grid-cols-[5fr_7fr]">
-          {/* lg:pb-0: the mobile gap under the heading would push the text off-center here.
-            The text block is centered in this box; lg:max-w-md is its width (narrower = more air). */}
-          <div className="pb-12 lg:flex lg:flex-col lg:items-center lg:justify-center lg:border-y lg:border-primary lg:px-6 lg:pb-0">
-            <div className="lg:w-full lg:max-w-md">
-              <SectionHeading
-                id="features-heading"
-                label="Why Pelago"
-                title="Everything you need, nothing you don't."
-                description="A focused set of tools for following the market: fast, readable and honest about its data."
-              />
-              <p
-                className="mt-8 hidden num text-mono-md text-muted lg:block"
-                aria-hidden="true"
-              >
-                [{String(activeIndex + 1).padStart(2, "0")}] / [
-                {String(FEATURES.length).padStart(2, "0")}]
-              </p>
-            </div>
-          </div>
-
-          <ol className="border-t border-primary lg:flex lg:flex-col lg:border-t-0">
+      {/* The panel centers its content: the heading, then the list beside a picture of the
+          product that follows the active item. On a short screen the heading drops to its
+          phone size, or the pinned panel would not fit. */}
+      <div className="page-container space-y-12 lg:sticky lg:top-stuck lg:flex lg:h-panel lg:flex-col lg:justify-center lg:gap-8 lg:space-y-0 [@media(max-height:46rem)]:[--fs-2xl:2.25rem] [@media(max-height:46rem)]:[--ls-2xl:-0.135rem]">
+        <SectionHeading
+          id="features-heading"
+          size="display"
+          label="Why Pelago"
+          title="Everything you need, nothing you don't."
+          description="A focused set of tools for following the market: fast, readable and honest about its data."
+          action={
+            <p className="hidden num text-mono-md text-muted lg:block" aria-hidden="true">
+              [{String(activeIndex + 1).padStart(2, "0")}] / [
+              {String(FEATURES.length).padStart(2, "0")}]
+            </p>
+          }
+        />
+        <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <FeatureStage active={activeIndex} className="lg:order-last lg:h-auto" />
+          <ol className="border-t border-primary">
             {FEATURES.map((feature, i) => {
               const expanded = isDesktop ? scrollActive === i : mobileOpen === i;
               return (
-                <li
-                  key={feature.title}
-                  className="border-b border-primary lg:line-bleed-bottom lg:border-b-0 lg:pl-6 first:lg:line-bleed-top"
-                >
+                <li key={feature.title} className="border-b border-primary">
                   <h3>
                     <button
                       type="button"
@@ -122,8 +115,8 @@ export function FeaturesSection() {
                         isDesktop ? goTo(i) : setMobileOpen(expanded ? null : i)
                       }
                       // lg: the rows grow with the screen height, so the list fills more of the
-                      // pinned panel (less empty space above and below it). Tune the 13svh.
-                      className="flex min-h-20 w-full items-center justify-between gap-6 px-2 text-left lg:min-h-[clamp(5rem,13svh,9rem)] lg:px-0"
+                      // pinned panel (less empty space above and below it). Tune the 8svh.
+                      className="flex min-h-20 w-full items-center justify-between gap-6 px-2 text-left lg:min-h-[clamp(3rem,8svh,6rem)] lg:px-0"
                     >
                       <span
                         className={cn(
@@ -147,7 +140,7 @@ export function FeaturesSection() {
                     {/* inert while collapsed: hidden content must not be reachable by Tab. */}
                     <div className="overflow-hidden" inert={!expanded}>
                       <div className="space-y-6 px-2 pb-8 lg:px-0">
-                        <p className="max-w-xl text-body-xl text-secondary">
+                        <p className="max-w-xl text-body-lg text-secondary">
                           {feature.body}
                         </p>
                         <Link

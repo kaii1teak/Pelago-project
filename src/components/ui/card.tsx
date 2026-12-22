@@ -2,11 +2,10 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * A flat bordered container: no radius, no shadow, no glass. Most of the app
- * uses hairline-separated rows instead; this is for the few places that need an
- * outlined region (empty/error states, the styleguide).
+ * A white surface edged by hairline rings over a soft shadow (surface-card in globals.css).
+ * Lists use the same utility directly, tables its flat twin (surface-flat).
  */
-const cardVariants = cva("border border-primary bg-primary", {
+const cardVariants = cva("surface-card", {
   variants: {
     padding: { none: "", sm: "p-4", md: "p-6", lg: "p-8" },
     /** Highlights on hover. Use for cards that are (or contain) a link. */

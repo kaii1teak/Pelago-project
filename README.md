@@ -57,8 +57,8 @@ direction, `Home`/`End` jump to the first and last, `Enter` opens the asset.
 
 Next.js 16 (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion · TanStack Query · Zustand ·
 Zod · Radix UI primitives · Lightweight Charts · d3-hierarchy (layout only) · Vitest + Testing
-Library · CoinGecko API (data) · Binance WebSocket (live prices). Fonts: Inter (headings), Krub (text),
-Roboto Mono (figures).
+Library · CoinGecko API (data) · Binance WebSocket (live prices). Fonts: Geist Sans (text and
+headings), Geist Mono (figures and labels).
 
 ## Getting started
 

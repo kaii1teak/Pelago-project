@@ -17,7 +17,7 @@ import type { MarketCoin } from "@/lib/api/schemas";
 import { topMovers } from "@/lib/market";
 
 const ROWS = 5;
-const ROW = "h-[4.5rem] border-b border-primary";
+const ROW = "h-[4.5rem] border-b border-primary last:border-b-0";
 const COLUMNS =
   "grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_6rem_auto]";
 
@@ -26,7 +26,7 @@ function MoverRow({ coin, index }: { coin: MarketCoin; index: number }) {
     <li className={ROW}>
       <CoinLink
         coin={coin}
-        className={`${COLUMNS} h-full px-2 transition-colors duration-fast ease-standard hover:bg-overlay-hover active:bg-overlay-pressed`}
+        className={`${COLUMNS} h-full px-4 transition-colors duration-fast ease-standard hover:bg-overlay-hover focus-visible:-outline-offset-2 active:bg-overlay-pressed`}
       >
         <RowIndex n={index + 1} />
         <span className="flex min-w-0 items-center gap-3">
@@ -58,7 +58,7 @@ function MoverSkeletonRows() {
   return (
     <div role="status" aria-busy="true" aria-label="Loading movers">
       {Array.from({ length: ROWS }, (_, i) => (
-        <div key={i} className={`${ROW} ${COLUMNS} px-2`}>
+        <div key={i} className={`${ROW} ${COLUMNS} px-4`}>
           <Skeleton className="h-3 w-6" />
           <div className="flex items-center gap-3">
             <Skeleton className="size-8 rounded-full" />
@@ -90,8 +90,8 @@ function MoverList({
   pending: boolean;
 }) {
   return (
-    <div>
-      <div className="flex h-12 items-center gap-3 border-t border-b border-primary px-2">
+    <div className="overflow-hidden surface-card">
+      <div className="flex h-12 items-center gap-3 border-b border-primary px-4">
         <Icon className="size-4 text-secondary" aria-hidden="true" />
         <h3 className="label-mono text-primary">{title}</h3>
         <span className="ml-auto label-mono text-muted">24h change · 7d trend</span>
@@ -127,13 +127,14 @@ export function MoversSection() {
     <section aria-labelledby="movers-heading" className="space-y-12">
       <SectionHeading
         id="movers-heading"
+        size="display"
         label="Top movers"
         title="Biggest moves in 24 hours"
         description="Among the top 100 assets by market cap."
       />
 
       {error && !data ? (
-        <div className="border-t border-primary">
+        <div className="surface-card">
           <ErrorState
             title="Couldn't load market movers"
             error={error}
@@ -142,7 +143,7 @@ export function MoversSection() {
           />
         </div>
       ) : (
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-x-16">
+        <div className="grid gap-6 lg:grid-cols-2">
           <MoverList
             title="Top gainers"
             icon={TrendingUp}

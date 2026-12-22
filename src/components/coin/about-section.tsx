@@ -22,7 +22,7 @@ export function AboutSection({ coin }: { coin: CoinDetail }) {
     <section aria-labelledby="about-heading" className="space-y-8">
       <div className="space-y-4">
         <SectionLabel>About</SectionLabel>
-        <h2 id="about-heading" className="text-heading-md text-primary">
+        <h2 id="about-heading" className="text-heading-lg text-primary">
           What is {coin.name}?
         </h2>
       </div>

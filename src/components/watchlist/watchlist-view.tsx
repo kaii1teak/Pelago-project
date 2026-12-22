@@ -198,7 +198,7 @@ export function WatchlistView() {
       <div className="space-y-4">
         {/* A fixed minimum height: the skeleton, the rows and the empty state all
             fit in it, so the footer doesn't jump while the list loads. */}
-        <div className="min-h-[20.5rem] border-t border-primary">{body}</div>
+        <div className="min-h-[20.5rem] overflow-hidden surface-flat">{body}</div>
         {/* Always rendered (even blank), so its row never pops in and pushes things. */}
         <div className="flex min-h-5 flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <p role="status" className="num text-mono-md text-muted">

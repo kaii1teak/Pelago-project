@@ -12,24 +12,22 @@ import { extendTailwindMerge } from "tailwind-merge";
 export const FONT_SIZES = [
   "heading-3xl",
   "heading-2xl",
-  "heading-xl",
   "heading-lg",
   "heading-md",
   "heading-sm",
-  "heading-xs",
-  "body-xl",
   "body-lg",
   "body-md",
   "body-sm",
-  "body-xs",
   "mono-md",
   "mono-sm",
+  "mono-xs",
 ] as const;
 
 /** Every color name usable after bg-, text- or border- (theme colors + semantic utilities). */
 export const COLOR_NAMES = [
   // semantic utilities (@utility bg-/text-/border- in globals.css)
   "primary",
+  "card",
   "subtle",
   "secondary",
   "tertiary",
@@ -41,8 +39,6 @@ export const COLOR_NAMES = [
   "control",
   // theme colors (@theme inline --color-*)
   "accent",
-  "accent-hover",
-  "accent-pressed",
   "info",
   "success",
   "critical",

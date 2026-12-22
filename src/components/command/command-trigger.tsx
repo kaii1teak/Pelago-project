@@ -34,7 +34,7 @@ export function CommandTrigger() {
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
         onClick={open}
-        className="hidden w-56 justify-between font-normal text-muted md:inline-flex"
+        className="hidden w-56 justify-between rounded-full bg-card text-muted md:inline-flex"
       >
         <span className="flex items-center gap-2">
           <Search aria-hidden="true" />
@@ -49,7 +49,7 @@ export function CommandTrigger() {
         aria-label="Search assets and pages"
         aria-haspopup="dialog"
         onClick={open}
-        className="md:hidden [&_svg]:size-5"
+        className="rounded-full md:hidden [&_svg]:size-5"
       >
         <Search aria-hidden="true" />
       </Button>

@@ -16,7 +16,7 @@ import type { TrendingCoin } from "@/lib/api/schemas";
 
 const COUNT = 6;
 // Shared by rows and skeleton rows so the list never changes height when data lands.
-const ROW = "h-20 border-b border-primary";
+const ROW = "h-20 border-b border-primary last:border-b-0";
 const COLUMNS =
   "grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 sm:grid-cols-[3rem_minmax(0,1fr)_5rem_9rem_7rem]";
 
@@ -25,7 +25,7 @@ function TrendingRow({ coin, index }: { coin: TrendingCoin; index: number }) {
     <li className={ROW}>
       <CoinLink
         coin={coin}
-        className={`${COLUMNS} h-full px-2 transition-colors duration-fast ease-standard hover:bg-overlay-hover active:bg-overlay-pressed`}
+        className={`${COLUMNS} h-full px-4 transition-colors duration-fast ease-standard hover:bg-overlay-hover focus-visible:-outline-offset-2 active:bg-overlay-pressed`}
       >
         <RowIndex n={index + 1} />
         <span className="flex min-w-0 items-center gap-3">
@@ -66,7 +66,7 @@ function TrendingSkeleton() {
   return (
     <div role="status" aria-busy="true" aria-label="Loading trending assets">
       {Array.from({ length: COUNT }, (_, i) => (
-        <div key={i} className={`${ROW} ${COLUMNS} px-2`}>
+        <div key={i} className={`${ROW} ${COLUMNS} px-4`}>
           <Skeleton className="h-3 w-6" />
           <div className="flex items-center gap-3">
             <Skeleton className="size-8 rounded-full" />
@@ -93,6 +93,7 @@ export function TrendingSection() {
     <section aria-labelledby="trending-heading" className="space-y-12">
       <SectionHeading
         id="trending-heading"
+        size="display"
         label="Trending"
         title="What the market is looking at"
         description="The assets drawing the most attention right now, updated every few minutes."
@@ -107,7 +108,7 @@ export function TrendingSection() {
         }
       />
 
-      <div className="border-t border-primary">
+      <div className="overflow-hidden surface-card">
         {isPending ? (
           <TrendingSkeleton />
         ) : error && !data ? (

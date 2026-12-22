@@ -61,7 +61,7 @@ const NO_CANDLES: readonly Candle[] = [];
 
 function SummaryCell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-2 border-primary px-4 py-4 max-md:border-b md:not-first:border-l">
+    <div className="space-y-2 border-primary px-4 py-4 max-md:not-last:border-b md:not-first:border-l">
       <dt className="label-mono text-muted">{label}</dt>
       <dd className="num text-mono-md text-primary">{children}</dd>
     </div>
@@ -334,7 +334,11 @@ export function PriceChart({
           </div>
         </div>
 
-        <TabsContent value={range} forceMount className="mt-0 border-t border-primary">
+        <TabsContent
+          value={range}
+          forceMount
+          className="mt-0 overflow-hidden surface-card"
+        >
           {panel}
         </TabsContent>
       </Tabs>
@@ -351,7 +355,7 @@ export function PriceChart({
         <div
           role="group"
           aria-label={`${RANGE_NAME[range]} summary`}
-          className="grid grid-cols-2 border-t border-primary md:grid-cols-5 md:border-b"
+          className="mt-4 grid grid-cols-2 surface-card md:grid-cols-5"
         >
           <dl className="contents">
             <SummaryCell label="Start">

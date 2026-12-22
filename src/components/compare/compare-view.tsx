@@ -307,7 +307,11 @@ export function CompareView() {
               options={VIEW_OPTIONS}
             />
           </div>
-          <TabsContent value={range} forceMount className="mt-0 border-t border-primary">
+          <TabsContent
+            value={range}
+            forceMount
+            className="mt-0 overflow-hidden surface-card"
+          >
             {panel}
           </TabsContent>
         </Tabs>

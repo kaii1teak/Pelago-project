@@ -125,7 +125,7 @@ export function ColorPicker({
             aria-label={`Color for ${assetName}`}
             // w-max: an absolutely placed box is as wide as its room, and the room under a
             // 16px swatch is 16px, which would stack the ten colors on top of each other.
-            className="absolute top-full left-0 z-30 mt-2 grid w-max grid-cols-5 gap-2 border border-strong bg-primary p-3 shadow-dropdown"
+            className="absolute top-full left-0 z-30 mt-2 grid w-max grid-cols-5 gap-2 rounded-control border border-strong bg-card p-3 shadow-overlay"
           >
             {COMPARE_PALETTE.map((color, i) => (
               <button

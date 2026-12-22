@@ -25,7 +25,7 @@ export function PendingHint() {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed bottom-4 left-4 z-40 animate-fade-in border border-strong bg-primary px-4 py-3 shadow-dropdown"
+      className="pointer-events-none fixed bottom-4 left-4 z-40 animate-fade-in rounded-control border border-strong bg-card px-4 py-3 shadow-overlay"
     >
       <p className="mb-2 label-mono text-muted">
         <Kbd className="mr-1">{pending.join(" ").toUpperCase()}</Kbd> then…

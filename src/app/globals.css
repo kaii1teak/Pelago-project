@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Pelago design tokens: flat, monochrome, "engineering document".
+   Pelago design tokens: monochrome, "typeset terminal on white paper". Depth comes from
+   hairline rings, tone and soft neutral shadows (--elevation-*), never from a color.
 
    Every visual value lives here. Components must not contain hex colors, font
    sizes, shadows or radii; they use the utilities these tokens generate.
@@ -21,26 +22,42 @@
   color-scheme: light;
 
   /* Surfaces */
-  --bg-primary: #fcfcfc;
+  --bg-primary: #fafafa;
+  --bg-card: #ffffff;
   --bg-subtle: #f5f5f5;
   --bg-secondary: #f0f0f0;
   --bg-tertiary: #ebebeb;
-  --bg-inverse: #0a0a0a;
+  --bg-inverse: #171717;
 
-  /* Text. muted is #6b6b6b (not #797979): that value is 4.2:1 on the page
-     background, below the 4.5:1 AA minimum for small text. */
+  /* Text. muted is #666666: the lighter grays (#8f8f8f is 3.1:1) fail the 4.5:1 AA minimum. */
   --text-primary: #171717;
-  --text-secondary: #5c5c5c;
-  --text-muted: #6b6b6b;
-  --text-disabled: #bdbdbd;
-  --text-inverse: #f0f0f0;
+  --text-secondary: #4d4d4d;
+  --text-muted: #666666;
+  --text-disabled: #c9c9c9;
+  --text-inverse: #ffffff;
 
   /* Borders. hairlines are decorative; --border-control is for form fields,
      whose edge must reach 3:1 (WCAG 1.4.11). */
-  --border-primary: #e5e5e5;
-  --border-strong: #d4d4d4;
+  --border-primary: #ebebeb;
+  --border-strong: #c9c9c9;
   --border-subdued: #f0f0f0;
-  --border-control: #8a8a8a;
+  --border-control: #8f8f8f;
+
+  /* The hairline ring around a card (surface-card). */
+  --ring: rgb(0 0 0 / 0.08);
+
+  /* Elevation. raised = white buttons, card = cards, overlay = what floats over the page.
+     Tables stay flat (surface-flat): a shadow around rows of figures is only noise. */
+  --elevation-raised: 0 1px 1px rgb(0 0 0 / 0.03), 0 2px 5px rgb(0 0 0 / 0.05);
+  --elevation-card:
+    0 1px 1px rgb(0 0 0 / 0.02), 0 8px 16px -4px rgb(0 0 0 / 0.05),
+    0 24px 32px -8px rgb(0 0 0 / 0.06);
+  --elevation-overlay:
+    0 1px 1px rgb(0 0 0 / 0.03), 0 8px 16px -4px rgb(0 0 0 / 0.08),
+    0 24px 48px -8px rgb(0 0 0 / 0.14);
+  /* The hero mark: a dark contact shadow, a wide soft one, and light falling from above. */
+  --mark-shadow: drop-shadow(0 3px 4px rgb(0 0 0 / 0.45))
+    drop-shadow(0 14px 18px rgb(0 0 0 / 0.22)) drop-shadow(0 -10px 14px #ffffff);
 
   /* Black-alpha overlays */
   --overlay-card: rgb(0 0 0 / 0.03);
@@ -50,27 +67,26 @@
   --scrim: rgb(0 0 0 / 0.4);
 
   /* Buttons */
-  --btn-primary-bg: #0a0a0a;
-  --btn-primary-hover: #2b2b2b;
-  --btn-primary-text: #f0f0f0;
+  --btn-primary-bg: #171717;
+  --btn-primary-hover: #383838;
+  --btn-primary-text: #ffffff;
   --btn-secondary-bg: rgb(0 0 0 / 0.06);
   --btn-secondary-hover: rgb(0 0 0 / 0.09);
   --btn-secondary-pressed: rgb(0 0 0 / 0.12);
-  --btn-outline-border: rgb(0 0 0 / 0.16);
-  --btn-outline-hover: rgb(0 0 0 / 0.24);
-  --btn-outline-pressed: rgb(0 0 0 / 0.32);
+  --btn-outline-border: #ebebeb;
+  --btn-outline-hover: #c9c9c9;
+  --btn-outline-pressed: #a8a8a8;
 
-  /* Accent: use sparingly. Semantic colors. */
-  --accent: #b8860b;
-  --accent-hover: #facc15;
-  --accent-pressed: #6c41c2;
-  --info: #265acb;
-  --success: #2e7215; /* spec #337c18 is 4.3:1 on its own 12% tint; this is 4.9 */
+  /* Color is for meaning only: green and red say which way a price went. Everything else,
+     the accent, the focus ring (info) and the warning dot included, is a gray. */
+  --accent: #171717;
+  --info: #171717;
+  --success: #297a3a;
   --critical: #a42121;
-  --warning: #7d5d19;
-  /* 8% (not 12%): accent text on a 12% tint is 4.48:1 in light, just under AA. */
+  --warning: #666666;
+  /* success is 8% (not 12%): green text on a 12% tint is 4.4:1 in light, just under AA. */
   --accent-tint: color-mix(in srgb, var(--accent) 8%, transparent);
-  --success-tint: color-mix(in srgb, var(--success) 12%, transparent);
+  --success-tint: color-mix(in srgb, var(--success) 8%, transparent);
   --critical-tint: color-mix(in srgb, var(--critical) 12%, transparent);
   --warning-tint: color-mix(in srgb, var(--warning) 12%, transparent);
 
@@ -108,8 +124,6 @@
   /* Frosted panel: the share of its own color that is opaque. Lower = more see-through.
      Light needs more: a see-through panel over the dimmed page turns muddy gray. */
   --glass-opacity: 90%;
-
-  --shadow-dropdown-color: rgb(0 0 0 / 0.08);
 }
 
 /* ---- Layer 1b: dark theme (toggle) --------------------------------------- */
@@ -117,21 +131,33 @@
   color-scheme: dark;
 
   --bg-primary: #0a0a0a;
-  --bg-subtle: #0f0f0f;
-  --bg-secondary: #171717;
-  --bg-tertiary: #1f1f1f;
-  --bg-inverse: #f0f0f0;
+  --bg-card: #171717;
+  --bg-subtle: #111111;
+  --bg-secondary: #242424;
+  --bg-tertiary: #2b2b2b;
+  --bg-inverse: #fafafa;
 
-  --text-primary: #f0f0f0;
-  --text-secondary: #bdbdbd;
-  --text-muted: #8a8a8a;
+  --text-primary: #fafafa;
+  --text-secondary: #c9c9c9;
+  --text-muted: #8f8f8f;
   --text-disabled: #4d4d4d;
-  --text-inverse: #0a0a0a;
+  --text-inverse: #171717;
 
   --border-primary: rgb(255 255 255 / 0.12);
   --border-strong: rgb(255 255 255 / 0.2);
   --border-subdued: rgb(255 255 255 / 0.06);
   --border-control: rgb(255 255 255 / 0.45);
+
+  --ring: var(--border-primary);
+
+  /* A black shadow can't be seen on near-black: a lit top edge lifts a surface instead, and
+     the mark glows. */
+  --elevation-raised: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --elevation-card: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --elevation-overlay:
+    inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 48px -8px rgb(0 0 0 / 0.7);
+  --mark-shadow: drop-shadow(0 0 3px rgb(255 255 255 / 0.3))
+    drop-shadow(0 10px 28px rgb(255 255 255 / 0.22));
 
   --overlay-card: rgb(255 255 255 / 0.03);
   --overlay-hover: rgb(255 255 255 / 0.07);
@@ -139,9 +165,9 @@
   --overlay-subtle-hover: rgb(255 255 255 / 0.04);
   --scrim: rgb(0 0 0 / 0.6);
 
-  --btn-primary-bg: #f0f0f0;
-  --btn-primary-hover: #d4d4d4;
-  --btn-primary-text: #0a0a0a;
+  --btn-primary-bg: #fafafa;
+  --btn-primary-hover: #c9c9c9;
+  --btn-primary-text: #171717;
   --btn-secondary-bg: rgb(255 255 255 / 0.06);
   --btn-secondary-hover: rgb(255 255 255 / 0.09);
   --btn-secondary-pressed: rgb(255 255 255 / 0.12);
@@ -149,14 +175,12 @@
   --btn-outline-hover: rgb(255 255 255 / 0.24);
   --btn-outline-pressed: rgb(255 255 255 / 0.32);
 
-  /* The light values fail AA on near-black (accent 3.7, success 3.8, critical 2.7). */
-  --accent: #facc15;
-  --accent-hover: #a47df5;
-  --accent-pressed: #8559e0;
-  --info: #6f9bf0;
-  --success: #6cc24a;
+  /* The light green and red fail AA on near-black. */
+  --accent: #fafafa;
+  --info: #fafafa;
+  --success: #62c073;
   --critical: #f07575;
-  --warning: #d4a63a;
+  --warning: #a8a8a8;
 
   /* Original series colors pass 3:1 on near-black as lines; no darkening needed. */
   --chart-1-line: var(--chart-1);
@@ -178,18 +202,18 @@
   --candle-down-line: #8c8c8c;
 
   --glass-opacity: 80%;
-
-  --shadow-dropdown-color: rgb(0 0 0 / 0.5);
 }
 
 /* ---- Layer 1c: theme-independent tokens ---------------------------------- */
 :root {
-  /* 4px unit. Side padding 16 / 20 / 24, content max ~1440. */
+  /* 4px unit. Side padding 16 / 24 / 32, content max 1280. */
   --gutter: 1rem;
-  --content-max: 90rem;
+  --content-max: 80rem;
+  /* Corners of cards, buttons and fields. */
+  --corner: 6px;
   --header-h: 4rem;
-  /* Big vertical gaps between sections: 120 / 160 / 200. */
-  --section-gap: 7.5rem;
+  /* Vertical gaps between sections: 96 / 112 / 128. */
+  --section-gap: 6rem;
 
   /* Motion: the only durations UI transitions and animations may use (Tailwind:
      duration-fast / -base / -slow / -slower; JS: DURATION in lib/motion.ts, keep in
@@ -208,28 +232,14 @@
   --theme-duration: var(--duration-slow);
   --theme-ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Frosted surface (the command palette): how blurred whatever is behind it looks.
+  /* Frosted surface (the header, the dialogs): how blurred whatever is behind it looks.
      How see-through it is (--glass-opacity) is set per theme, in the two theme blocks. */
-  --glass-blur: 16px;
-  /* Hairlines that fade out at both ends (the market stats strip): how much of each
-     end fades. 0% = a plain line, 50% = it only shows in the middle. */
-  --line-fade-size: 35px;
-
-  /* Heading scale (mobile first): size / line-height / letter-spacing.
-     3xl and 2xl follow the spec's mobile sizes (40, 36); xl and lg step down
-     so the hierarchy doesn't flatten. */
-  --fs-3xl: 2.5rem;
-  --lh-3xl: 2.75rem;
-  --ls-3xl: -0.09375rem;
+  --glass-blur: 20px;
+  /* The two display sizes (mobile first): size / letter-spacing (-0.06em). Line height is 1. */
+  --fs-3xl: 2.75rem;
+  --ls-3xl: -0.165rem;
   --fs-2xl: 2.25rem;
-  --lh-2xl: 2.5rem;
-  --ls-2xl: -0.09375rem;
-  --fs-xl: 2rem;
-  --lh-xl: 2.5rem;
-  --ls-xl: -0.0625rem;
-  --fs-lg: 1.75rem;
-  --lh-lg: 2.25rem;
-  --ls-lg: -0.046875rem;
+  --ls-2xl: -0.135rem;
 
   /* Asset price chart height. */
   --chart-h: 20rem;
@@ -261,20 +271,12 @@
 
 @media (min-width: 48rem) {
   :root {
-    --gutter: 1.25rem;
-    --section-gap: 10rem;
+    --gutter: 1.5rem;
+    --section-gap: 7rem;
     --fs-3xl: 4rem;
-    --lh-3xl: 4.25rem;
-    --ls-3xl: -0.1875rem;
-    --fs-2xl: 3.25rem;
-    --lh-2xl: 3.5rem;
-    --ls-2xl: -0.15625rem;
-    --fs-xl: 2.5rem;
-    --lh-xl: 3rem;
-    --ls-xl: -0.125rem;
-    --fs-lg: 2rem;
-    --lh-lg: 2.5rem;
-    --ls-lg: -0.0625rem;
+    --ls-3xl: -0.24rem;
+    --fs-2xl: 3.5rem;
+    --ls-2xl: -0.21rem;
     --chart-h: 28rem;
     --strip-home-h: 3.5rem;
   }
@@ -282,8 +284,8 @@
 
 @media (min-width: 64rem) {
   :root {
-    --gutter: 1.5rem;
-    --section-gap: 7rem;
+    --gutter: 2rem;
+    --section-gap: 8rem;
   }
 }
 
@@ -301,8 +303,6 @@
   --color-current: currentColor;
 
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-pressed: var(--accent-pressed);
   --color-info: var(--info);
   --color-success: var(--success);
   --color-critical: var(--critical);
@@ -339,62 +339,52 @@
   --color-chart-9: var(--chart-9);
   --color-chart-10: var(--chart-10);
 
-  /* Fonts (loaded with next/font in layout.tsx). Krub is the text face (the page's
-     default, so every body-* size); Inter is the heading face (every heading-* size and
-     h1-h4); Roboto Mono is for figures and mono labels (.num, .label-mono, mono-*). */
-  --font-sans: var(--font-krub), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Fonts (loaded with next/font in layout.tsx). Geist Sans is for reading, Geist Mono for
+     stamping: figures, tickers and labels (.num, .label-mono, mono-*). */
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono:
-    var(--font-roboto-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Headings: weight 400, strongly negative tracking. Responsive via the
-     variables above. */
+  /* Headings: weight 400, the display sizes 450, strongly negative tracking. */
   --text-heading-3xl: var(--fs-3xl);
-  --text-heading-3xl--line-height: var(--lh-3xl);
+  --text-heading-3xl--line-height: 1;
   --text-heading-3xl--letter-spacing: var(--ls-3xl);
+  --text-heading-3xl--font-weight: 450;
   --text-heading-2xl: var(--fs-2xl);
-  --text-heading-2xl--line-height: var(--lh-2xl);
+  --text-heading-2xl--line-height: 1;
   --text-heading-2xl--letter-spacing: var(--ls-2xl);
-  --text-heading-xl: var(--fs-xl);
-  --text-heading-xl--line-height: var(--lh-xl);
-  --text-heading-xl--letter-spacing: var(--ls-xl);
-  --text-heading-lg: var(--fs-lg);
-  --text-heading-lg--line-height: var(--lh-lg);
-  --text-heading-lg--letter-spacing: var(--ls-lg);
+  --text-heading-2xl--font-weight: 450;
+  --text-heading-lg: 1.875rem;
+  --text-heading-lg--line-height: 1.1;
+  --text-heading-lg--letter-spacing: -0.09375rem;
   --text-heading-md: 1.5rem;
-  --text-heading-md--line-height: 2.25rem;
-  --text-heading-md--letter-spacing: -0.03125rem;
-  --text-heading-sm: 1.25rem;
-  --text-heading-sm--line-height: 2rem;
-  --text-heading-sm--letter-spacing: -0.015625rem;
-  --text-heading-xs: 1.125rem;
-  --text-heading-xs--line-height: 1.75rem;
-  --text-heading-xs--letter-spacing: 0;
+  --text-heading-md--line-height: 1.75rem;
+  --text-heading-md--letter-spacing: -0.045rem;
+  --text-heading-sm: 1rem;
+  --text-heading-sm--line-height: 1.5rem;
+  --text-heading-sm--letter-spacing: -0.01rem;
 
   /* Body */
-  --text-body-xl: 1.25rem;
-  --text-body-xl--line-height: 1.75rem;
-  --text-body-xl--letter-spacing: -0.03125rem;
   --text-body-lg: 1rem;
   --text-body-lg--line-height: 1.5rem;
   --text-body-md: 0.875rem;
   --text-body-md--line-height: 1.25rem;
-  --text-body-sm: 0.75rem;
-  --text-body-sm--line-height: 1rem;
-  --text-body-xs: 0.625rem;
-  --text-body-xs--line-height: 0.875rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
 
-  /* Mono (prices, tickers, numbers, index labels) */
+  /* Mono (prices, tickers, numbers, labels) */
   --text-mono-md: 0.875rem;
   --text-mono-md--line-height: 1.25rem;
   --text-mono-sm: 0.75rem;
   --text-mono-sm--line-height: 1rem;
+  --text-mono-xs: 0.6875rem;
+  --text-mono-xs--line-height: 1rem;
 
-  /* Shape: 2px for controls, 0 for surfaces. */
-  --radius-control: 2px;
+  /* Shape: one corner for everything rectangular; rounded-full for the header's pills. */
+  --radius-control: var(--corner);
 
-  /* The only shadow in the system: a very soft dropdown shadow. */
-  --shadow-dropdown: 0 4px 16px var(--shadow-dropdown-color);
+  --shadow-raised: var(--elevation-raised);
+  --shadow-overlay: var(--elevation-overlay);
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   /* A spring that overshoots by ~8% and settles (CSS can't do real springs, so it is a
@@ -483,6 +473,9 @@
 @utility bg-primary {
   background-color: var(--bg-primary);
 }
+@utility bg-card {
+  background-color: var(--bg-card);
+}
 @utility bg-subtle {
   background-color: var(--bg-subtle);
 }
@@ -494,6 +487,10 @@
 }
 @utility bg-inverse {
   background-color: var(--bg-inverse);
+}
+/* The gray dot of a paused feed and the thumb of a switch that is off. */
+@utility bg-muted {
+  background-color: var(--text-muted);
 }
 @utility text-primary {
   color: var(--text-primary);
@@ -524,6 +521,32 @@
 }
 
 /* ---- Surface and line effects --------------------------------------------- */
+/* A card: one step above the page, edged by two stacked rings (a hairline, then the page
+   color) so the edge survives any background, over a soft shadow. */
+@utility surface-card {
+  background-color: var(--bg-card);
+  border-radius: var(--corner);
+  box-shadow:
+    0 0 0 1px var(--ring),
+    0 0 0 2px var(--bg-primary),
+    var(--elevation-card);
+}
+/* The same surface without the shadow, for tables. */
+@utility surface-flat {
+  background-color: var(--bg-card);
+  border-radius: var(--corner);
+  box-shadow:
+    0 0 0 1px var(--ring),
+    0 0 0 2px var(--bg-primary);
+}
+@utility mark-shadow {
+  filter: var(--mark-shadow);
+}
+/* A picture of the product that dissolves into the page instead of ending in an edge. */
+@utility fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 97%);
+}
+
 /* Frosted glass: the page color at --glass-opacity over a blurred copy of what is
    behind it. It builds on --bg-primary, so one rule serves both themes. (A Tailwind
    `/80` modifier can't do this: bg-primary is a plain @utility, not a theme color.) */
@@ -535,77 +558,6 @@
   );
   -webkit-backdrop-filter: blur(var(--glass-blur));
   backdrop-filter: blur(var(--glass-blur));
-}
-
-/* A 1px hairline along the top (or bottom) edge that fades to nothing at both ends. */
-@utility line-fade-top {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    inset-inline: 0;
-    height: 1px;
-    pointer-events: none;
-    background: var(--border-primary);
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 var(--line-fade-size),
-      #000 calc(100% - var(--line-fade-size)),
-      transparent
-    );
-  }
-}
-@utility line-fade-bottom {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    inset-inline: 0;
-    height: 1px;
-    pointer-events: none;
-    background: var(--border-primary);
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 var(--line-fade-size),
-      #000 calc(100% - var(--line-fade-size)),
-      transparent
-    );
-  }
-}
-
-/* A hairline along the top (or bottom) edge of the element, drawn as a pseudo-element so
-   it can be stretched. `left` / `right` are how far it runs past the element: 0 = exactly
-   its width (stays inside the page padding); -100vw = out to the edge of the screen (the
-   section must then clip sideways, `overflow-x: clip`, or the page grows wider). */
-@utility line-bleed-top {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    pointer-events: none;
-    background: var(--border-primary);
-  }
-}
-@utility line-bleed-bottom {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    pointer-events: none;
-    background: var(--border-primary);
-  }
 }
 
 /* ---- View transitions ------------------------------------------------------
@@ -714,22 +666,6 @@ html[data-vt="theme-blend"] *::after {
   }
 }
 
-/* ---- Heading face -----------------------------------------------------------
-   A heading size carries its own typeface, so text-heading-* works on a <p> or a <span>
-   as well as on an <h2>. In the components layer on purpose: a utility (.num, font-mono)
-   on the same element still wins, so a price set in a heading size stays Roboto Mono. */
-@layer components {
-  .text-heading-3xl,
-  .text-heading-2xl,
-  .text-heading-xl,
-  .text-heading-lg,
-  .text-heading-md,
-  .text-heading-sm,
-  .text-heading-xs {
-    font-family: var(--font-heading);
-  }
-}
-
 /* ---- Price flash -------------------------------------------------------------
    A price that just changed flashes the success or critical tint and fades out over the
    slowest step of the scale (components/live/flash.ts sets data-flash on the element).
@@ -791,6 +727,7 @@ html[data-vt="theme-blend"] *::after {
   container-type: inline-size;
 }
 .heat-frame {
+  border-radius: var(--corner);
   height: clamp(26rem, 56cqw, 45rem);
 }
 @container (max-width: 40rem) {
@@ -825,7 +762,7 @@ html[data-vt="theme-blend"] *::after {
 
 /* Cells are links: no default outline (it would be drawn around a box that changes size);
    the focus ring is two rects of the cell itself, an outer one in the page color so the
-   inner blue ring reads on any fill. */
+   inner ring reads on any fill. */
 .heat-link {
   outline: none;
   cursor: pointer;
@@ -946,19 +883,19 @@ html[data-vt="theme-blend"] *::after {
   top: var(--stuck-h);
 }
 
-/* Numbers and prices: Roboto Mono with fixed-width digits so columns don't jitter. */
+/* Numbers and prices: Geist Mono with fixed-width digits so columns don't jitter. */
 @utility num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* Mono micro-label: section labels ("/// MARKETS"), table headers, tickers. */
+/* Mono micro-label: section labels ("MARKETS"), table headers, tickers. */
 @utility label-mono {
   font-family: var(--font-mono);
-  font-size: var(--text-mono-sm);
+  font-size: var(--text-mono-xs);
   line-height: 1rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.071em;
 }
 
 /* ---- Base ---------------------------------------------------------------- */
@@ -980,6 +917,10 @@ html[data-vt="theme-blend"] *::after {
     font-family: var(--font-sans);
     font-size: var(--text-body-lg);
     line-height: 1.5rem;
+    font-feature-settings:
+      "rlig",
+      "calt" 0,
+      "ss11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -988,7 +929,6 @@ html[data-vt="theme-blend"] *::after {
   h2,
   h3,
   h4 {
-    font-family: var(--font-heading);
     font-weight: 400;
     text-wrap: balance;
   }
@@ -1000,23 +940,17 @@ html[data-vt="theme-blend"] *::after {
 
   /* The ring color is set at rest, not on focus. Otherwise `transition-colors`
      (which includes outline-color) tweens it from currentColor, so every focus
-     would flash a gray ring for 150ms before turning blue. */
+     would flash the wrong gray for 150ms. */
   *,
   ::before,
   ::after {
     outline-color: var(--info);
   }
 
-  /* Visible focus everywhere. info passes 3:1 on both themes (6.0 light, 7.2 dark). */
+  /* Visible focus everywhere. info is the text color of each theme. */
   :focus-visible {
     outline: 2px solid var(--info);
     outline-offset: 2px;
-  }
-
-  /* Decorative line motif (<LineFan>): the SVG is stretched over its box, but the
-     strokes must stay hairlines whatever the aspect ratio. */
-  .line-fan path {
-    vector-effect: non-scaling-stroke;
   }
 
   /* Honor the OS setting everywhere, including third-party CSS animations.
@@ -1070,10 +1004,6 @@ html[data-vt="theme-blend"] *::after {
 }
 
 /* ---- Home layout utilities ----------------------------------------------- */
-/* Hero: top padding about 18vh. */
-@utility pt-hero {
-  padding-top: 18vh;
-}
 /* The asset price chart's box (also used by its skeleton, so nothing shifts). */
 @utility h-chart {
   height: var(--chart-h);
